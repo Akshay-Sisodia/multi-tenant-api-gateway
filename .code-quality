@@ -1,0 +1,91 @@
+; Multi-Tenant API Gateway Code Quality Standards
+; Enterprise Edition v1.0 - 500K Concurrent Requests Scale
+
+[python]
+python_version = 3.11
+indent_size = 4
+max_line_length = 88
+line_ending = lf
+
+[formatting]
+formatter = ruff
+import_sorter = ruff
+import_style = google
+docstring_formatter = ruff
+
+[linting]
+linter = ruff
+ruff_select = "E,F,I,N,W,UP,B,SIM,ARG,C4,RUF"
+ruff_max_complexity = 10
+max_line_length = 88
+
+[type_checking]
+type_checker = mypy
+mypy_strict = true
+mypy_disallow_untyped_defs = true
+mypy_disallow_incomplete_defs = true
+mypy_warn_return_any = true
+mypy_no_implicit_optional = true
+
+[testing]
+test_runner = pytest
+coverage_minimum = 90
+coverage_report_format = xml
+test_async = true
+test_timeout = 30
+
+[performance]
+latency_p95_ms = 50
+throughput_req_per_min = 10000
+cache_hit_rate = 80
+rate_limit_accuracy = 100
+
+[security]
+security_scanner = bandit
+secret_scanner = trufflehog
+package_manager = uv
+jwt_algorithm = RS256
+token_expiry_minutes = 60
+max_token_refresh_days = 30
+
+[caching]
+l1_ttl_seconds = 86400
+l2_similarity_threshold = 0.95
+l2_max_results = 5
+embedding_dimension = 1536
+index_type = hnsw
+cache_warmup_frequency = hourly
+
+[monitoring]
+metrics_handler = opentelemetry
+logging_format = json
+logging_level = INFO
+tracing_enabled = true
+alerts_enabled = true
+
+[naming]
+classes = PascalCase
+functions = snake_case
+variables = snake_case
+constants = UPPER_SNAKE_CASE
+files = snake_case
+directories = snake_case
+
+[documentation]
+docstring_style = google
+api_docs_enabled = true
+readme_required = true
+changelog_required = false
+
+[review]
+approvals_required = 2
+merge_strategy = squash
+pr_template_required = true
+review_timeout_hours = 48
+
+[deployment]
+container_runtime = docker
+orchestrator = kubernetes
+registry = ghcr.io
+tag_strategy = semver
+health_check_interval = 30

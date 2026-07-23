@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  api-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - ASTRA_DB_ENDPOINT=${ASTRA_DB_ENDPOINT}
+      - ASTRA_DB_TOKEN=${ASTRA_DB_TOKEN}
+      - ASTRA_DB_KEYSPACE=${ASTRA_DB_KEYSPACE:-gateway}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret}
+      - LOG_LEVEL=INFO
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  redis_data:
